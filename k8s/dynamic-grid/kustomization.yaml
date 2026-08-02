@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: selenium-grid-dynamic
+
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - configmap.yaml
+  - selenium-grid-deployment.yaml
+  - node-kubernetes-deployment.yaml
+  - selenium-grid-service.yaml
+
+labels:
+  - pairs:
+      app: selenium-grid
+      architecture: dynamic

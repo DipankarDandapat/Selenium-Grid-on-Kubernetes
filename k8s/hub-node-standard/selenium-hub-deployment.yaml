@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selenium-hub
+  namespace: selenium-grid-standard
+  labels:
+    app: selenium-hub
+    component: hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: selenium-hub
+  template:
+    metadata:
+      labels:
+        app: selenium-hub
+        component: hub
+    spec:
+      containers:
+        - name: selenium-hub
+          image: selenium/hub:4.21.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4442
+              name: pub-sub
+            - containerPort: 4443
+              name: events
+            - containerPort: 4444
+              name: grid-ui
+          env:
+            - name: SE_GRID_MAX_SESSION
+              value: "20"
+            - name: SE_SESSION_REQUEST_TIMEOUT
+              value: "300"
+            - name: SE_SESSION_RETRY_INTERVAL
+              value: "5"
+            - name: SE_GRID_UI
+              value: "true"
+            - name: SE_LOG_LEVEL
+              value: "INFO"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: 4444
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: 4444
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 5

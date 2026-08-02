@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: selenium-grid-config
+  namespace: selenium-grid-dynamic
+data:
+  kubernetes.toml: |
+    [kubernetes]
+    configs = [
+        "selenium/standalone-chrome:4.41.0-20260222", '{"browserName": "chrome", "platformName": "linux"}',
+        "selenium/standalone-firefox:4.41.0-20260222", '{"browserName": "firefox", "platformName": "linux"}'
+    ]

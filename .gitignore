@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+venv/
+env/
+.venv/
+.idea/
+.vscode/
+reports/*.html
+reports/*.xml
+reports/screenshots/
+reports/allure-results/
+*.log
+.DS_Store

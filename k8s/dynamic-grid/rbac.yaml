@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: selenium-grid-sa
+  namespace: selenium-grid-dynamic
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: selenium-grid-role
+  namespace: selenium-grid-dynamic
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "pods/exec", "services"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: selenium-grid-binding
+  namespace: selenium-grid-dynamic
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: selenium-grid-role
+subjects:
+  - kind: ServiceAccount
+    name: selenium-grid-sa
+    namespace: selenium-grid-dynamic
