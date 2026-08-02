@@ -320,7 +320,7 @@ Selenium Grid on Kubernetes/
 │   └── test_key_presses.py            # 2 tests (TAB/ENTER keys)
 │
 └── reports/                           # Generated test reports
-    └── .gitkeep
+
 ```
 
 ---
@@ -741,23 +741,7 @@ tests/test_key_presses.py::TestKeyPresses::test_press_enter_key                 
 ============================================== 10 passed in 12.45s ==============================================
 ```
 
----
 
-## 📝 License
-
-This project is licensed under the MIT License.
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
 
 ## Summary
 
@@ -791,4 +775,3 @@ This spawns **10 pytest-xdist workers**, each:
 
 - **Hub-Node (Standard):** Best for predictable, high-volume workloads with fast session startup
 - **Dynamic Grid (Native K8s):** Best for variable, cost-sensitive workloads with automatic resource cleanup
-```
